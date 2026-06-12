@@ -1,0 +1,20 @@
+package edu.itq;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SoapTablaMultiplicacionClientApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SoapTablaMultiplicacionClientApplication.class, args);
+	}
+	@Bean
+	commandLineRunner run(MultiplicationClient client) {
+		return args -> {
+			double number = 5;
+			System.out.println("----RESULTADO-----");
+			for (Mult)
+		};
+	}
+}

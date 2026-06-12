@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="edu.itq.math.TableGenerator"/>
+    <fullyQualifiedTypeName name="java.lang.String"/>
+    <fullyQualifiedTypeName name="java.awt.List"/>
+    <fullyQualifiedTypeName name="java.security.PrivateKey"/>
+    <fullyQualifiedTypeName name="java.net.ResponseCache"/>
+    <fullyQualifiedTypeName name="edi.itq.math.TableObjectGeneratorTest"/>
+    <fullyQualifiedTypeName name="edu.itq.math.TableObjectGenerator"/>
+    <fullyQualifiedTypeName name="edu.itq.dto.Request"/>
+    <fullyQualifiedTypeName name="edu.itq.dto.Response"/>
+    <fullyQualifiedTypeName name="java.lang.Object"/>
+    <fullyQualifiedTypeName name="org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor"/>
+    <fullyQualifiedTypeName name="edu.itq.multiplication.ResponsePerez"/>
+    <fullyQualifiedTypeName name="edu.itq.multiplication.RequestJared"/>
+    <fullyQualifiedTypeName name="org.springframework.context.annotation.Bean"/>
+    <fullyQualifiedTypeName name="org.springframework.oxm.jaxb.Jaxb2Marshaller"/>
+    <fullyQualifiedTypeName name="edu.itq.RequestJared"/>
+    <fullyQualifiedTypeName name="edu.itq.ResponsePerez"/>
+    <fullyQualifiedTypeName name="edu.itq.suma_numeros.Jared"/>
+    <fullyQualifiedTypeName name="edu.itq.suma_numeros.Perez"/>
+</qualifiedTypeNameHistroy>

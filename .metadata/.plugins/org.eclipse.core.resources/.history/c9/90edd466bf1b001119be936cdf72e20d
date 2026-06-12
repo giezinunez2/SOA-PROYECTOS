@@ -1,0 +1,30 @@
+package edu.itq.client;
+
+import org.springframework.ws.client.core.support.WebServiceGatewaySupport;
+
+import edu.itq.soap.JaredRequest;
+import edu.itq.soap.PerezResponse;
+
+
+
+public class ExamenClient extends WebServiceGatewaySupport {
+
+    public PerezResponse probarServicio(String cadenaTexto) {
+        
+        // 1. Armamos el Request con tus datos
+        JaredRequest request = new JaredRequest();
+        request.setCadena(cadenaTexto);
+
+        System.out.println("\n--- CLIENTE INICIANDO PRUEBA ---");
+        System.out.println("Enviando cadena: " + cadenaTexto);
+
+        // 2. Enviamos la petición a la URL de tu servidor
+        // Asegúrate de que el puerto sea el 8081 que vimos en tu consola
+        String uriServidor = "http://localhost:8081/examen";
+        
+        PerezResponse response = (PerezResponse) getWebServiceTemplate()
+                .marshalSendAndReceive(uriServidor, request);
+
+        return response;
+    }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://itq.edu/serviciosvuelos"
+        xmlns:tns="http://itq.edu/serviciosvuelos"
+        elementFormDefault="qualified">
+
+    <element name="RequestPerez">
+        <complexType>
+            <sequence>
+                <element name="origen"  type="double"/>
+                <element name="destino" type="double"/>
+                <element name="fecha"   type="date"/>
+            </sequence>
+        </complexType>
+    </element>
+
+    <element name="ResponseJared">
+        <complexType>
+            <sequence>
+                <element name="vuelos">
+                    <complexType>
+                        <sequence>
+                            <element name="vuelo"> 
+                                <complexType>
+                                    <sequence>
+                                        <element name="aerolinea" type="string"/>
+                                        <element name="vuelo">
+                                            <simpleType>
+                                                <restriction base="string">
+                                                    <pattern value="[A-Z]{2}[0-9]{3}"/>
+                                                </restriction>
+                                            </simpleType>
+                                        </element>
+                                        <element name="horario" type="time"/>
+                                        <element name="costo"    type="double"/>
+                                    </sequence>
+                                </complexType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+</schema>

@@ -1,0 +1,8 @@
+package edu.itq;
+
+public class Snippet {
+	public static void main(String[] args) {
+		Configuration
+	}
+}
+

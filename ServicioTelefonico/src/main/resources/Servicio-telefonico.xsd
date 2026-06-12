@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+targetNamespace="http://itq.edu/telefono" 
+xmlns:itq="http://itq.edu/telefono" elementFormDefault="qualified">
+	<element name="requestJared">
+		<complexType>
+			<sequence>
+				<element name="noTelefonico">
+					<simpleType>
+						<restriction base="string">
+							<pattern value="[0-9]{10}"></pattern>
+						</restriction>
+					</simpleType>
+				</element>
+			</sequence>
+		</complexType>
+	</element>
+	<element name="facturaPerez">
+		<complexType>
+			<sequence>
+				<element name="cliente">
+					<complexType>
+						<sequence>
+							<element name="nombre" type="string"/>
+							<element name="apellidoPaterno" type="string"/>
+							<element name="apellidoMaterno" type="string"/>
+						</sequence>
+					</complexType>
+				</element>
+				<element name="servicio">
+					<complexType>
+						<sequence>
+							<element name="nombre" type="string"/>
+							<element name="costo" type="double"/>
+						</sequence>
+					</complexType>
+				</element>
+				<element name="llamadas">
+					<complexType>
+						<sequence>
+							<element name="llamada">
+								<complexType>
+									<sequence>
+										<element name="telefono" type="string"/>
+										<element name="fecha" type="date"/>
+									</sequence>
+								</complexType>
+							</element>
+						</sequence>
+					</complexType>
+				</element>
+			</sequence>
+		</complexType>
+	</element>
+</schema>

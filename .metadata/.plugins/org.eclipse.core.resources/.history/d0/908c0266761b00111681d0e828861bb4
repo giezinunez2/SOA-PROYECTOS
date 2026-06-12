@@ -1,0 +1,21 @@
+package edu.Configuration;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
+import org.springframework.xml.xsd.SimpleXsdSchema;
+
+@Configuration(proxyBeanMethods = false)
+public class WebServiceConfig {
+
+	@Bean
+	public DefaultWsdl11Definition sumaNumeros(SimpleXsdSchema sumaNumerosSchema) {
+		DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
+		wsdl11Definition.setPortTypeName("suma-numeros");
+		wsdl11Definition.setLocationUri("/suma-numeros");
+		wsdl11Definition.setTargetNamespace("http://itq.edu/suma-numeros");
+		wsdl11Definition.setSchema(sumaNumerosSchema);
+		return wsdl11Definition;
+	}
+
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+ xmlns:tns="http://itq.edu/multiplication/"
+ xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+ xmlns:types="http://itq.edu/multiplication"
+ name="multiplication" 
+ targetNamespace="http://itq.edu/multiplication/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://itq.edu/multiplication/">
+      <xsd:import namespace="http://itq.edu/multiplication" 
+                 schemaLocation="multiplication.xsd"/>
+      <xsd:element name="GenerateTable">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="types:Request"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GenerateTableResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="types:Response"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GenerateTableRequest">
+    <wsdl:part element="tns:GenerateTable" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="GenerateTableResponse">
+    <wsdl:part element="tns:GenerateTableResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:portType name="multiplication">
+    <wsdl:operation name="GenerateTable">
+      <wsdl:input message="tns:GenerateTableRequest"/>
+      <wsdl:output message="tns:GenerateTableResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="multiplicationSOAP" type="tns:multiplication">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GenerateTable">
+      <soap:operation soapAction="http://itq.edu/multiplication/GenerateTable"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="multiplication">
+    <wsdl:port binding="tns:multiplicationSOAP" name="multiplicationSOAP">
+      <soap:address location="http://www.example.org/"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,13 @@
+package edu.itq;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SoapMultiplicationTableApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SoapMultiplicationTableApplication.class, args);
+	}
+
+}

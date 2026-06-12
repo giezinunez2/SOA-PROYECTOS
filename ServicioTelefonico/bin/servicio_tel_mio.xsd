@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+        targetNamespace="http://www.example.org/Servicio-telefonico" 
+        xmlns:tns="http://www.example.org/Servicio-telefonico" 
+        elementFormDefault="qualified">
+    <element name="requestJared">
+        <complexType>
+            <sequence>
+                <element name="noTelefonico">
+                    <simpleType>
+                        <restriction base="string">
+                            <pattern value="[0-9]{10}"/>
+                            <length value="10"/>
+                        </restriction>
+                    </simpleType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+    <element name="facturaPerez">
+        <complexType>
+            <sequence>
+                <element name="cliente">
+                    <complexType>
+                        <sequence>
+                            <element name="nombre" type="string"/>
+                            <element name="apellidoPaterno" type="string"/>
+                            <element name="apellidoMaterno" type="string" minOccurs="0"/>
+                        </sequence>
+                    </complexType>
+                </element>
+                <element name="servicio" minOccurs="0" maxOccurs="unbounded">
+                    <complexType>
+                        <sequence>
+                            <element name="nombre" type="string"/>
+                            <element name="costo">
+                                <simpleType>
+                                    <restriction base="decimal">
+                                        <minExclusive value="0"/>
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+                <element ref="tns:llamadas" minOccurs="0"/>
+            </sequence>
+        </complexType>
+    </element>
+    <element name="llamadas">
+        <complexType>
+            <sequence>
+                <element name="llamada" minOccurs="0" maxOccurs="unbounded">
+                    <complexType>
+                        <sequence>
+                            <element name="telefono">
+                                <simpleType>
+                                    <restriction base="string">
+                                        <pattern value="[0-9]{10}"/>
+                                        <length value="10"/>
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                            <element name="fecha">
+                                <simpleType>
+                                    <restriction base="long">
+                                        <minInclusive value="0"/>
+                                    </restriction>
+                                </simpleType>
+                            </element>
+                        </sequence>
+                    </complexType>
+                </element>
+            </sequence>
+        </complexType>
+    </element>
+
+</schema>

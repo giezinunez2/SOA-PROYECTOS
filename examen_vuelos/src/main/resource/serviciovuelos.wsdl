@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+xmlns:tns="http://itq.edu/exa/serviciosvuelos"
+ xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+ xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="serviciosvuelos" 
+ xmlns:ncpm="http://itq.edu/serviciosvuelos"
+ targetNamespace="http://itq.edu/exa/serviciosvuelos">
+  
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://itq.edu/exa/serviciosvuelos">
+      <xsd:import namespace="http://itq.edu/serviciosvuelos" schemaLocation="serviciovuelos.xsd"></xsd:import>
+    </xsd:schema>
+  </wsdl:types>
+  
+  <wsdl:message name="examenRequest">
+    <wsdl:part element="ncpm:RequestPerez" name="parameters"/>
+  </wsdl:message>
+  
+  <wsdl:message name="examenResponse">
+    <wsdl:part element="ncpm:ResponseJared" name="parameters"/>
+  </wsdl:message>
+  
+  <wsdl:portType name="serviciosvuelos">
+    <wsdl:operation name="examen">
+      <wsdl:input message="tns:examenRequest"/>
+      <wsdl:output message="tns:examenResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  
+  <wsdl:binding name="serviciosvuelosSOAP" type="tns:serviciosvuelos">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="examen">
+      <soap:operation soapAction="http://itq.edu/exa/serviciosvuelosexamen"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  
+  <wsdl:service name="serviciosvuelos">
+    <wsdl:port binding="tns:serviciosvuelosSOAP" name="serviciosvuelosSOAP">
+      <soap:address location="http://www.example.org/"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
+

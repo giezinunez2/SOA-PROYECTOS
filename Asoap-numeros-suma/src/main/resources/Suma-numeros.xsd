@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+targetNamespace="http://itq.edu/suma-numeros" 
+xmlns:tns="http://itq.edu/suma-numeros" 
+elementFormDefault="qualified">
+
+<element name="Jared">
+    <complexType>
+      <sequence>
+        <element name="numero" type="int" minOccurs="1" maxOccurs="unbounded"/>
+      </sequence>
+    </complexType>
+  </element>
+
+  <element name="Perez">
+    <complexType>
+      <sequence>
+        <element name="resultado" type="int"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

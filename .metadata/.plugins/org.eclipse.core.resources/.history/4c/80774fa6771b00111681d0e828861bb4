@@ -1,0 +1,28 @@
+package edu.itq.service;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+
+import edu.itq.suma_numeros.Jared;
+import edu.itq.suma_numeros.Perez;
+
+@Service
+public class SumaNumerosBusiness {
+
+    public Perez sumarNumeros(Jared request) {
+        
+        List<Integer> listaNumeros = request.getNumero();
+        Integer suma = 0;
+        
+        // Sumamos todos los números que vengan en la petición
+        for (Integer numero : listaNumeros) {
+            suma += numero;
+        }
+        
+        Perez response = new Perez();
+        // Asignamos el resultado (basado en la etiqueta <resultado> de tu XSD)
+        response.setResultado(suma);
+        
+        return response;
+    }
+}

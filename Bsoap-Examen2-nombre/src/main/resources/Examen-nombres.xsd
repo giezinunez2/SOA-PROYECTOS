@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+           xmlns:tns="http://itq.edu.mx/examen"
+           targetNamespace="http://itq.edu.mx/examen" 
+           elementFormDefault="qualified">
+
+    <xs:element name="JaredRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cadena" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="PerezResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Jared" type="xs:string" />
+                <xs:element name="Perez" type="xs:string" />
+                <xs:element name="Nunez" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
